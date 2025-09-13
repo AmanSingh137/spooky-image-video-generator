@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spooky Image Transformer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">🎬 Spooky Video Generator 🎬</h1>
+            <p class="subtitle">Transform your images into animated horror video scenes!</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📸</div>
+                        <h3>Drop your image here</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <button class="browse-btn" onclick="document.getElementById('imageInput').click()">
+                            Choose Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="style-selector">
+                    <label for="styleSelect">Choose Horror Style:</label>
+                    <select id="styleSelect">
+                        <option value="haunted">🏚️ Haunted House</option>
+                        <option value="zombie">🧟 Zombie Apocalypse</option>
+                        <option value="ghost">👻 Ghostly Presence</option>
+                        <option value="vampire">🧛 Vampire Night</option>
+                        <option value="werewolf">🐺 Werewolf Territory</option>
+                        <option value="demon">😈 Demonic Realm</option>
+                        <option value="slasher">🔪 Slasher Horror</option>
+                        <option value="lovecraft">🐙 Lovecraftian Horror</option>
+                    </select>
+                </div>
+                
+                <div class="intensity-slider">
+                    <label for="intensitySlider">Horror Intensity:</label>
+                    <input type="range" id="intensitySlider" min="1" max="10" value="7">
+                    <span id="intensityValue">7</span>
+                </div>
+
+                <div class="duration-slider">
+                    <label for="durationSlider">Video Duration (seconds):</label>
+                    <input type="range" id="durationSlider" min="5" max="30" value="10">
+                    <span id="durationValue">10</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="transform-btn" id="transformBtn" disabled>
+                        <span class="btn-text">🎬 Create Spooky Video</span>
+                        <span class="btn-loading" style="display: none;">🎬 Creating Video...</span>
+                    </button>
+                    
+                    <button class="gif-btn" id="gifBtn" disabled>
+                        <span class="btn-text">🎞️ Quick Preview</span>
+                        <span class="btn-loading" style="display: none;">🎞️ Creating Preview...</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="results" id="results" style="display: none;">
+                <div class="media-comparison">
+                    <div class="media-container">
+                        <h3>Original Image</h3>
+                        <img id="originalImage" alt="Original image">
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="media-container">
+                        <h3>Spooky Video</h3>
+                        <div id="videoContainer" style="display: none;">
+                            <video id="spookyVideo" controls width="100%" height="auto">
+                                <source id="videoSource" src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div id="gifContainer" style="display: none;">
+                            <img id="spookyGif" alt="Spooky GIF preview" width="100%" height="auto">
+                        </div>
+                        <div id="loadingContainer">
+                            <div class="loading-spinner"></div>
+                            <p>Creating your spooky video...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="download-btn" id="downloadBtn" style="display: none;">💾 Download Video</button>
+                    <button class="download-gif-btn" id="downloadGifBtn" style="display: none;">🎞️ Download Image</button>
+                    <button class="new-transform-btn" id="newTransformBtn">🔄 Create Another</button>
+                </div>
+            </div>
+
+            <div class="gallery" id="gallery">
+                <h3>Recent Transformations</h3>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Gallery items will be populated here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by AI • Made with ❤️ and a touch of horror</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

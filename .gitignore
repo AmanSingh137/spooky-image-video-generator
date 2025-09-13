@@ -1,0 +1,14 @@
+/node_modules
+/uploads
+/videos
+/temp
+/logs
+/config
+/data
+/public/uploads
+/public/videos
+/public/temp
+/public/logs
+/public/config
+/public/data
+.env
